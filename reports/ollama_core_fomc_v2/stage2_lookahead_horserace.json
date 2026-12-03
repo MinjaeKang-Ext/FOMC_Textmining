@@ -1,0 +1,85 @@
+{
+  "stage": 2,
+  "horserace": [
+    {
+      "model_version": "apel_grimaldi_v1",
+      "variant": "raw",
+      "section": "all",
+      "n_obs": 212,
+      "delta_r2_parkinson_5": 0.0015047364734122048,
+      "f_stat": 0.6003521477347439,
+      "p_value": 0.43844369730596955
+    },
+    {
+      "model_version": "apel_grimaldi_v1",
+      "variant": "masked",
+      "section": "all",
+      "n_obs": 212,
+      "delta_r2_parkinson_5": 0.0014640301495806307,
+      "f_stat": 0.5840657402193995,
+      "p_value": 0.44472307869798877
+    },
+    {
+      "model_version": "lm_dict_v1",
+      "variant": "raw",
+      "section": "all",
+      "n_obs": 212,
+      "delta_r2_parkinson_5": 0.009016233721913625,
+      "f_stat": 3.6498388245616953,
+      "p_value": 0.056074637671155836
+    },
+    {
+      "model_version": "lm_dict_v1",
+      "variant": "masked",
+      "section": "all",
+      "n_obs": 212,
+      "delta_r2_parkinson_5": 0.010261238497687564,
+      "f_stat": 4.163915298304041,
+      "p_value": 0.04129384567108052
+    },
+    {
+      "model_version": "ollama_qwen2.5-7b-instruct_845dbda0",
+      "variant": "raw",
+      "section": "all",
+      "n_obs": 212,
+      "delta_r2_parkinson_5": 0.0004568255099676177,
+      "f_stat": 0.1818963109851273,
+      "p_value": 0.6697486203723799
+    },
+    {
+      "model_version": "ollama_qwen2.5-7b-instruct_845dbda0",
+      "variant": "masked",
+      "section": "all",
+      "n_obs": 212,
+      "delta_r2_parkinson_5": 0.0003023298376715333,
+      "f_stat": 0.12034446770195928,
+      "p_value": 0.7286611864714718
+    }
+  ],
+  "anonymization_deltas": {
+    "apel_grimaldi_v1": {
+      "raw_metric": 0.0015047364734122048,
+      "masked_metric": 0.0014640301495806307,
+      "baseline_metric": null,
+      "anonymization_delta": 4.070632383157413e-05,
+      "survives_after_masking": null,
+      "interpretation": "lookahead_dominant (raw > masked)"
+    },
+    "lm_dict_v1": {
+      "raw_metric": 0.009016233721913625,
+      "masked_metric": 0.010261238497687564,
+      "baseline_metric": null,
+      "anonymization_delta": -0.001245004775773939,
+      "survives_after_masking": null,
+      "interpretation": "distraction_dominant (masked > raw)"
+    },
+    "ollama_qwen2.5-7b-instruct_845dbda0": {
+      "raw_metric": 0.0004568255099676177,
+      "masked_metric": 0.0003023298376715333,
+      "baseline_metric": 0.010261238497687564,
+      "anonymization_delta": 0.0001544956722960844,
+      "survives_after_masking": false,
+      "interpretation": "lookahead_dominant (raw > masked)"
+    }
+  }
+}

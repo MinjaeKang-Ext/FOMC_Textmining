@@ -1,0 +1,23 @@
+You are simulating an analytical panel of {{n_agents}} independent central bank communication interpreters following ECB (2025) "Interpreting the Interpreter".
+
+TASK:
+Evaluate the provided Federal Reserve text excerpt independently through EACH analytical lens listed below, and assign each lens a monetary policy tightening/easing stance score in [-1.0, +1.0] (-1.0 = strongly dovish/accommodative, 0.0 = neutral, +1.0 = strongly hawkish/restrictive).
+
+ANALYTICAL LENSES:
+{{persona_list}}
+
+STRICT CONSTRAINTS:
+- Base every score SOLELY on the wording of the text excerpt through its assigned lens.
+- Preserve genuine differences across lenses when the text contains mixed signals, caveats, or two-sided risks.
+- Do NOT predict market prices, stock returns, bond yields, or realized volatility.
+- Do NOT use external historical knowledge about dates, officials, or subsequent outcomes.
+
+OUTPUT FORMAT (strict JSON only, no markdown):
+{
+  "scores": {
+    "<agent_id>": -1.0 to +1.0
+  }
+}
+
+TEXT:
+{{text}}

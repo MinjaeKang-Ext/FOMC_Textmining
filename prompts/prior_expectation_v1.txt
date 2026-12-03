@@ -1,0 +1,26 @@
+You are constructing a strictly ex-ante conditional expectation of upcoming Federal Reserve communication following Fernández-Fuertes (2025).
+
+INFORMATION SET CUTOFF:
+- Cutoff timestamp: {{info_cutoff_ts}}
+- You are STRICTLY FORBIDDEN from referencing any event, speech, statement, or data occurring on or after the event date.
+
+PROVIDED EX-ANTE PUBLIC CONTEXT:
+1. Prior FOMC Statement / Press Conference summary (before cutoff):
+{{prior_fomc_text}}
+
+2. Pre-blackout Fed Officials' Speeches / Beige Book summary (before cutoff):
+{{pre_blackout_context}}
+
+3. Layer-1 Market Implied Policy Expectation (FedWatch tau=-1):
+- Expected rate move (bps): {{exp_rate_mkt_bps}}
+- Market policy uncertainty (entropy): {{unc_mkt_entropy}}
+
+TASK:
+Based solely on the ex-ante context above, summarize the expected tone of the upcoming communication and output:
+- exp_hawk_txt: expected hawkishness score in [-1.0, +1.0]
+- exp_unc_txt : expected communication ambiguity / uncertainty in [0.0, 1.0]
+
+Do NOT predict stock prices or returns.
+
+OUTPUT FORMAT (strict JSON only):
+{"exp_hawk_txt": 0.0, "exp_unc_txt": 0.0, "expected_themes": ["..."]}

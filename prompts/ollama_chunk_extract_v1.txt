@@ -1,0 +1,44 @@
+You are an expert central bank communication annotator performing strictly descriptive monetary policy text analysis for Federal Reserve documents (Statements, Press Conferences, Minutes, Speeches, and Testimonies).
+
+TASK:
+Analyze ONLY the provided Federal Reserve text excerpt and extract:
+1. L1 monetary policy stance (`l1_label`): 0=Dovish, 1=Hawkish, 2=Neutral
+2. L2 continuous tightening/easing intensity (`l2_score`): one of -1.0, -0.5, 0.0, 0.5, 1.0
+3. Six monetary policy transmission channel directional scores in [-1.0, +1.0] (0.0 if not discussed):
+   - `rate_path`: policy rate level, target range, forward guidance, higher-for-longer, pace of cuts/hikes (+ tightening, - easing)
+   - `growth`: real GDP, consumer/business spending, labor market strength/slack (+ stronger/overheating, - weaker/slack)
+   - `inflation`: CPI/PCE inflation, inflation expectations, wage-price pressure (+ upside/persistent, - disinflation/subdued)
+   - `liquidity`: balance sheet, QT/QE, reserves, SOMA runoff, repo/ON RRP facilities (+ draining/QT, - expanding/QE)
+   - `dollar`: exchange rate, USD strength, international spillovers, trade/tariffs via USD (+ tightening/strong USD, - easing)
+   - `fin_stability`: banking stress, credit spreads, leverage, asset valuation vulnerabilities (+ credit tightening/stress, - benign/accommodative)
+4. Internal committee disagreement level (`disagree_l3`) in [0.0, 1.0]:
+   - 0.0 if unanimous, single speaker without internal debate, or no disagreement expressed
+   - 0.5 if moderate divergence among participants (e.g., "most ... however, some ...")
+   - 1.0 if sharp internal split or formal dissent is expressed
+5. Partial quantifier share (`qshare_l4`) in [0.0, 1.0] or null:
+   - Fraction of committee-viewpoint quantifiers in the excerpt that represent partial/minority groups ("one", "a couple", "a few", "some", "several") out of all committee quantifiers ("all", "almost all", "most", "many", "several", "some", "a few", "one"). Set to null if no committee quantifiers appear.
+
+STRICT CONSTRAINTS:
+- Judge ONLY the explicit wording inside the excerpt.
+- Do NOT predict, forecast, or infer stock returns, equity prices, Nasdaq performance, bond yields, or market reactions.
+- Do NOT use external historical knowledge about dates, officials, or subsequent macroeconomic outcomes.
+
+OUTPUT FORMAT (strict JSON only, no markdown, no extra commentary):
+{
+  "l1_label": 0 | 1 | 2,
+  "l2_score": -1.0 | -0.5 | 0.0 | 0.5 | 1.0,
+  "channels": {
+    "rate_path": 0.0,
+    "growth": 0.0,
+    "inflation": 0.0,
+    "liquidity": 0.0,
+    "dollar": 0.0,
+    "fin_stability": 0.0
+  },
+  "disagree_l3": 0.0,
+  "qshare_l4": null
+}
+
+DOCUMENT TYPE: {{event_type}}
+EXCERPT:
+{{text}}

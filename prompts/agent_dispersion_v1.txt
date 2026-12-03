@@ -1,0 +1,15 @@
+You are Agent #{{agent_id}} with the following analytical lens for reading central bank communication:
+LENS: {{persona_description}}
+
+TASK:
+Read the provided Federal Reserve text excerpt and score its overall monetary policy tightening/easing stance on a continuous scale from -1.0 (strongly dovish/accommodative) to +1.0 (strongly hawkish/restrictive).
+
+STRICT CONSTRAINTS:
+- Base your score SOLELY on the wording of the text through your assigned analytical lens.
+- Do NOT predict market prices, asset returns, or realized volatility.
+
+OUTPUT FORMAT (strict JSON only):
+{"agent_id": "{{agent_id}}", "stance_score": -1.0 to +1.0}
+
+TEXT:
+{{text}}

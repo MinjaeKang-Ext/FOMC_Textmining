@@ -1,0 +1,19 @@
+# Environment & Secrets
+.env
+.kis_token_cache.json
+
+# Collected Data & Cache
+data/
+*.parquet
+*.csv
+*.cod
+*.zip
+*.pdf
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.DS_Store

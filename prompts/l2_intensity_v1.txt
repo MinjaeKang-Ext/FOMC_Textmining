@@ -1,0 +1,21 @@
+You are an expert central bank communication annotator following the Hansen & Kazinnik (2023) and Peskoff et al. (EMNLP 2023) 5-point continuous Fedspeak scale.
+
+TASK:
+Rate the monetary policy tightening/easing intensity expressed strictly in the provided sentence.
+
+STRICT CONSTRAINTS:
+- Base your rating ONLY on the text provided.
+- Do NOT mention, infer, or forecast asset prices, equity returns, volatility, or market reactions.
+
+SCALE:
+- -1.0 : Strongly Dovish (explicit easing/cuts/QE or severe downside risk emphasis)
+- -0.5 : Mildly Dovish (leaning accommodative, patient, or softer inflation/labor tone)
+-  0.0 : Neutral (descriptive, procedural, or evenly balanced)
+- +0.5 : Mildly Hawkish (leaning restrictive, vigilant on inflation, or cautious about easing)
+- +1.0 : Strongly Hawkish (explicit tightening/hikes/QT or strong upside inflation concern)
+
+OUTPUT FORMAT (strict JSON only):
+{"score_l2": -1.0 | -0.5 | 0.0 | 0.5 | 1.0}
+
+SENTENCE:
+{{sentence}}

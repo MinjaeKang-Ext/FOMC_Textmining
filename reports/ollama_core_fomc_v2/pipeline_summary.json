@@ -1,0 +1,1913 @@
+{
+  "stages_executed": [
+    4
+  ],
+  "stage_4": {
+    "stage": 4,
+    "cv_mode": "expanding",
+    "strategy_a": {
+      "status": "ok",
+      "strategy": "A_announcement_beta_premium",
+      "n_events": 95,
+      "mean_residual_beta": 1.1173080005059882e-15,
+      "net_mean_ret": -0.0019220174052409409,
+      "net_sharpe_ann": -0.5453647686248962,
+      "dsr_z": -4.457902509165031,
+      "unc_sized_sharpe_ann": -0.6097012012096396,
+      "bootstrap": {
+        "boot_mean_ci_low": -0.003937385817121119,
+        "boot_mean_ci_high": 2.7676866713074608e-05,
+        "boot_sharpe_ci_low": -1.1020766660538905,
+        "boot_sharpe_ci_high": 0.009515625169682514,
+        "boot_p_value_gt0": 0.972
+      },
+      "fama_macbeth": {
+        "n_events": 93,
+        "n_clusters": 91,
+        "signal_col": "beta_spread",
+        "target_col": "ret_0",
+        "controls": [
+          "beta_uncond",
+          "mom_12_1",
+          "size_log_dvol"
+        ],
+        "mean_coef": 0.05490973634662989,
+        "se_cluster": 8.6356076433613,
+        "t_stat": 0.0063585260718557815,
+        "p_value": 0.994926664404375
+      }
+    },
+    "strategy_d": {
+      "status": "ok",
+      "strategy": "D_minutes_residual_disagreement",
+      "benchmark": "NDX",
+      "target_col": "parkinson_5",
+      "controlled_for_attn_red": false,
+      "regression": {
+        "n_obs": 93,
+        "r2_base": 0.26991411072527827,
+        "r2_full": 0.27129350775989824,
+        "delta_r2": 0.001379397034619978,
+        "adj_r2_base": 0.26189118886511653,
+        "adj_r2_full": 0.2551000301545626,
+        "f_stat": 0.17036452184495188,
+        "p_value_approx": 0.67978804861032,
+        "add_coefs": {
+          "minutes_resid_disagree": -0.0020395446189984782
+        }
+      }
+    },
+    "strategy_b": {
+      "status": "awaiting_option_data",
+      "strategy": "B_volatility_spread",
+      "mode": "post_release_vol",
+      "target_vol_col": "parkinson_p1",
+      "log_target": true,
+      "blocked_post_release_features": [],
+      "note": "옵션 데이터(CBOE DataShop/ORATS)는 3단계 통과 후 연동 예정; 룩어헤드 0 OOS 변동성 예측 성능만 산출됨.",
+      "features_used": [
+        "parkinson_0",
+        "pre_parkinson_5d",
+        "pre_parkinson_20d",
+        "agent_disp",
+        "unc_mkt"
+      ],
+      "n_oos_events": 94,
+      "oos_vol_r2": 0.23550243157228334,
+      "oos_log_vol_r2": 0.18534200863366102,
+      "oos_base_only_r2": 0.27550773863315137,
+      "oos_delta_r2_vs_base": -0.09016572999949035,
+      "oos_vol_corr": 0.5321127775207313,
+      "oos_log_vol_corr": 0.5210582698721994
+    },
+    "strategy_b_modes": {
+      "ex_ante_pre_event_day0": {
+        "status": "awaiting_option_data",
+        "strategy": "B_volatility_spread",
+        "mode": "ex_ante_pre_event",
+        "target_vol_col": "parkinson_0",
+        "log_target": true,
+        "blocked_post_release_features": [],
+        "note": "옵션 데이터(CBOE DataShop/ORATS)는 3단계 통과 후 연동 예정; 룩어헤드 0 OOS 변동성 예측 성능만 산출됨.",
+        "features_used": [
+          "pre_parkinson_1d",
+          "pre_parkinson_5d",
+          "pre_parkinson_20d",
+          "unc_mkt"
+        ],
+        "n_oos_events": 94,
+        "oos_vol_r2": 0.498604503972906,
+        "oos_log_vol_r2": 0.4799399883698159,
+        "oos_base_only_r2": 0.49087494156861955,
+        "oos_delta_r2_vs_base": -0.010934953198803665,
+        "oos_vol_corr": 0.7708950625895769,
+        "oos_log_vol_corr": 0.6965070632196948
+      },
+      "post_release_vol_day1": {
+        "status": "awaiting_option_data",
+        "strategy": "B_volatility_spread",
+        "mode": "post_release_vol",
+        "target_vol_col": "parkinson_p1",
+        "log_target": true,
+        "blocked_post_release_features": [],
+        "note": "옵션 데이터(CBOE DataShop/ORATS)는 3단계 통과 후 연동 예정; 룩어헤드 0 OOS 변동성 예측 성능만 산출됨.",
+        "features_used": [
+          "parkinson_0",
+          "pre_parkinson_5d",
+          "pre_parkinson_20d",
+          "agent_disp",
+          "unc_mkt"
+        ],
+        "n_oos_events": 94,
+        "oos_vol_r2": 0.23550243157228334,
+        "oos_log_vol_r2": 0.18534200863366102,
+        "oos_base_only_r2": 0.27550773863315137,
+        "oos_delta_r2_vs_base": -0.09016572999949035,
+        "oos_vol_corr": 0.5321127775207313,
+        "oos_log_vol_corr": 0.5210582698721994
+      },
+      "post_release_vol_2d": {
+        "status": "awaiting_option_data",
+        "strategy": "B_volatility_spread",
+        "mode": "post_release_vol",
+        "target_vol_col": "post1_parkinson_2d",
+        "log_target": true,
+        "blocked_post_release_features": [],
+        "note": "옵션 데이터(CBOE DataShop/ORATS)는 3단계 통과 후 연동 예정; 룩어헤드 0 OOS 변동성 예측 성능만 산출됨.",
+        "features_used": [
+          "parkinson_0",
+          "pre_parkinson_5d",
+          "pre_parkinson_20d",
+          "agent_disp",
+          "unc_mkt"
+        ],
+        "n_oos_events": 94,
+        "oos_vol_r2": 0.5337405510909046,
+        "oos_log_vol_r2": 0.4408204028400424,
+        "oos_base_only_r2": 0.48622387453841276,
+        "oos_delta_r2_vs_base": -0.045403471698370335,
+        "oos_vol_corr": 0.7387888262857298,
+        "oos_log_vol_corr": 0.6875952844620893
+      }
+    },
+    "strategy_e_regime": {
+      "masked": {
+        "status": "ok",
+        "strategy": "E_prior_regime_directional",
+        "variant": "masked",
+        "target_col": "ret_fwd_1",
+        "index_symbol": "QQQ",
+        "eps_diff": 0.5,
+        "continuous_scale": 1.5,
+        "confidence_n_half": 40.0,
+        "regime_counts_base": {
+          "Neutral": 31,
+          "Amplify": 17,
+          "Reverse": 22,
+          "Moderate": 13
+        },
+        "results": {
+          "benchmark_always_long_qqq": {
+            "status": "ok",
+            "variant_name": "benchmark_always_long_qqq",
+            "n_eval_events": 83,
+            "n_trades": 83,
+            "active_fraction": 1.0,
+            "long_fraction_of_trades": 1.0,
+            "avg_abs_position": 1.0,
+            "gross_mean_all_bps": -0.5159605191209825,
+            "net_mean_all_bps": -2.765960519120985,
+            "net_mean_per_trade_bps": -2.765960519120985,
+            "gross_sharpe_ann": -0.008197494052300082,
+            "net_sharpe_ann": -0.043945116077911635,
+            "t_stat_all": -0.1415483035263023,
+            "t_stat_trades": -0.1415483035263023,
+            "hit_rate_trades": 0.5421686746987951,
+            "max_drawdown": -0.19613723922847193,
+            "dsr_z": -0.1403166854058215,
+            "dsr_prob": 0.44420489084864895,
+            "bootstrap": {
+              "boot_mean_ci_low": -0.0032285262810352188,
+              "boot_mean_ci_high": 0.0030093636590524156,
+              "boot_sharpe_ci_low": -0.5219077556715517,
+              "boot_sharpe_ci_high": 0.41511046554076125,
+              "boot_p_value_gt0": 0.607
+            },
+            "early_2014_2019_trade_bps": -3.363994614973447,
+            "early_2014_2019_n_trades": 46,
+            "late_2020_2024_trade_bps": -2.02245867022333,
+            "late_2020_2024_n_trades": 37,
+            "yearly_breakdown": [
+              {
+                "year": 2014,
+                "n_trades": 6,
+                "net_mean_bps": 24.126135504815696,
+                "net_sum_bps": 144.7568130288942,
+                "hit_rate": 0.6666666666666666
+              },
+              {
+                "year": 2015,
+                "n_trades": 8,
+                "net_mean_bps": -21.84710641604675,
+                "net_sum_bps": -174.776851328374,
+                "hit_rate": 0.5
+              },
+              {
+                "year": 2016,
+                "n_trades": 8,
+                "net_mean_bps": 7.329429265095116,
+                "net_sum_bps": 58.63543412076093,
+                "hit_rate": 0.625
+              },
+              {
+                "year": 2017,
+                "n_trades": 8,
+                "net_mean_bps": -28.059848587845245,
+                "net_sum_bps": -224.47878870276196,
+                "hit_rate": 0.125
+              },
+              {
+                "year": 2018,
+                "n_trades": 8,
+                "net_mean_bps": -42.82410348273865,
+                "net_sum_bps": -342.5928278619092,
+                "hit_rate": 0.375
+              },
+              {
+                "year": 2019,
+                "n_trades": 8,
+                "net_mean_bps": 47.96405855682643,
+                "net_sum_bps": 383.71246845461144,
+                "hit_rate": 0.75
+              },
+              {
+                "year": 2020,
+                "n_trades": 9,
+                "net_mean_bps": 73.37689628167158,
+                "net_sum_bps": 660.3920665350443,
+                "hit_rate": 0.6666666666666666
+              },
+              {
+                "year": 2021,
+                "n_trades": 8,
+                "net_mean_bps": -15.137516025944091,
+                "net_sum_bps": -121.10012820755273,
+                "hit_rate": 0.75
+              },
+              {
+                "year": 2022,
+                "n_trades": 8,
+                "net_mean_bps": -182.64432795178573,
+                "net_sum_bps": -1461.1546236142858,
+                "hit_rate": 0.25
+              },
+              {
+                "year": 2023,
+                "n_trades": 8,
+                "net_mean_bps": 63.639651206306326,
+                "net_sum_bps": 509.1172096504506,
+                "hit_rate": 0.5
+              },
+              {
+                "year": 2024,
+                "n_trades": 4,
+                "net_mean_bps": 84.47862620952016,
+                "net_sum_bps": 337.91450483808063,
+                "hit_rate": 1.0
+              }
+            ]
+          },
+          "E0_base_equal_50_50": {
+            "status": "ok",
+            "variant_name": "E0_base_equal_50_50",
+            "n_eval_events": 83,
+            "n_trades": 39,
+            "active_fraction": 0.46987951807228917,
+            "long_fraction_of_trades": 0.358974358974359,
+            "avg_abs_position": 1.0,
+            "gross_mean_all_bps": 14.005029110525262,
+            "net_mean_all_bps": 12.94780019486261,
+            "net_mean_per_trade_bps": 27.55557477368197,
+            "gross_sharpe_ann": 0.38180398138503446,
+            "net_sharpe_ann": 0.353516649124802,
+            "t_stat_all": 1.1386858522162486,
+            "t_stat_trades": 1.1410490191717857,
+            "hit_rate_trades": 0.5128205128205128,
+            "max_drawdown": -0.06020647605064189,
+            "dsr_z": -1.3077156137671118,
+            "dsr_prob": 0.09548489272220351,
+            "bootstrap": {
+              "boot_mean_ci_low": -0.000928499380478154,
+              "boot_mean_ci_high": 0.0032654140330910836,
+              "boot_sharpe_ci_low": -0.3332629151875393,
+              "boot_sharpe_ci_high": 0.860594766241408,
+              "boot_p_value_gt0": 0.142
+            },
+            "early_2014_2019_trade_bps": -21.338422317425575,
+            "early_2014_2019_n_trades": 23,
+            "late_2020_2024_trade_bps": 97.84069559214906,
+            "late_2020_2024_n_trades": 16,
+            "yearly_breakdown": [
+              {
+                "year": 2014,
+                "n_trades": 3,
+                "net_mean_bps": -64.3645281329616,
+                "net_sum_bps": -193.0935843988848,
+                "hit_rate": 0.3333333333333333
+              },
+              {
+                "year": 2015,
+                "n_trades": 5,
+                "net_mean_bps": 25.63018988312469,
+                "net_sum_bps": 128.15094941562344,
+                "hit_rate": 0.6
+              },
+              {
+                "year": 2016,
+                "n_trades": 5,
+                "net_mean_bps": -32.87347072784876,
+                "net_sum_bps": -164.36735363924382,
+                "hit_rate": 0.4
+              },
+              {
+                "year": 2017,
+                "n_trades": 3,
+                "net_mean_bps": -2.941778204812147,
+                "net_sum_bps": -8.825334614436441,
+                "hit_rate": 0.3333333333333333
+              },
+              {
+                "year": 2018,
+                "n_trades": 2,
+                "net_mean_bps": 13.977099104482727,
+                "net_sum_bps": 27.954198208965455,
+                "hit_rate": 0.5
+              },
+              {
+                "year": 2019,
+                "n_trades": 5,
+                "net_mean_bps": -56.120517654562406,
+                "net_sum_bps": -280.60258827281206,
+                "hit_rate": 0.4
+              },
+              {
+                "year": 2020,
+                "n_trades": 4,
+                "net_mean_bps": 98.60414678192377,
+                "net_sum_bps": 394.4165871276951,
+                "hit_rate": 0.25
+              },
+              {
+                "year": 2021,
+                "n_trades": 3,
+                "net_mean_bps": 179.6451828670523,
+                "net_sum_bps": 538.9355486011569,
+                "hit_rate": 0.6666666666666666
+              },
+              {
+                "year": 2022,
+                "n_trades": 5,
+                "net_mean_bps": 79.43091806552181,
+                "net_sum_bps": 397.154590327609,
+                "hit_rate": 0.6
+              },
+              {
+                "year": 2023,
+                "n_trades": 2,
+                "net_mean_bps": 68.95909280504794,
+                "net_sum_bps": 137.9181856100959,
+                "hit_rate": 1.0
+              },
+              {
+                "year": 2024,
+                "n_trades": 2,
+                "net_mean_bps": 48.513108903913995,
+                "net_sum_bps": 97.02621780782799,
+                "hit_rate": 1.0
+              }
+            ]
+          },
+          "E0_market_only": {
+            "status": "ok",
+            "variant_name": "E0_market_only",
+            "n_eval_events": 83,
+            "n_trades": 35,
+            "active_fraction": 0.42168674698795183,
+            "long_fraction_of_trades": 0.34285714285714286,
+            "avg_abs_position": 1.0,
+            "gross_mean_all_bps": 2.6166129832155227,
+            "net_mean_all_bps": 1.6678178024926322,
+            "net_mean_per_trade_bps": 3.9551107887682435,
+            "gross_sharpe_ann": 0.0987420408356887,
+            "net_sharpe_ann": 0.0629693833823652,
+            "t_stat_all": 0.20282593806484944,
+            "t_stat_trades": 0.20119190577425622,
+            "hit_rate_trades": 0.5142857142857142,
+            "max_drawdown": -0.06467708627300639,
+            "dsr_z": -2.1146870013889134,
+            "dsr_prob": 0.017228316481518513,
+            "bootstrap": {
+              "boot_mean_ci_low": -0.0019375379813570208,
+              "boot_mean_ci_high": 0.0016976345633588998,
+              "boot_sharpe_ci_low": -0.6887051290667979,
+              "boot_sharpe_ci_high": 0.6752360186762886,
+              "boot_p_value_gt0": 0.388
+            },
+            "early_2014_2019_trade_bps": -24.169442674291506,
+            "early_2014_2019_n_trades": 25,
+            "late_2020_2024_trade_bps": 74.26649444641761,
+            "late_2020_2024_n_trades": 10,
+            "yearly_breakdown": [
+              {
+                "year": 2014,
+                "n_trades": 4,
+                "net_mean_bps": -49.399547487842774,
+                "net_sum_bps": -197.5981899513711,
+                "hit_rate": 0.5
+              },
+              {
+                "year": 2015,
+                "n_trades": 4,
+                "net_mean_bps": -6.724502324938455,
+                "net_sum_bps": -26.89800929975382,
+                "hit_rate": 0.5
+              },
+              {
+                "year": 2016,
+                "n_trades": 6,
+                "net_mean_bps": -32.72075193124841,
+                "net_sum_bps": -196.32451158749043,
+                "hit_rate": 0.3333333333333333
+              },
+              {
+                "year": 2017,
+                "n_trades": 3,
+                "net_mean_bps": 23.827381708537274,
+                "net_sum_bps": 71.48214512561182,
+                "hit_rate": 0.6666666666666666
+              },
+              {
+                "year": 2018,
+                "n_trades": 4,
+                "net_mean_bps": 27.42508335123354,
+                "net_sum_bps": 109.70033340493416,
+                "hit_rate": 0.5
+              },
+              {
+                "year": 2019,
+                "n_trades": 4,
+                "net_mean_bps": -91.14945863730458,
+                "net_sum_bps": -364.5978345492183,
+                "hit_rate": 0.25
+              },
+              {
+                "year": 2020,
+                "n_trades": 1,
+                "net_mean_bps": -6.358132529689889,
+                "net_sum_bps": -6.358132529689889,
+                "hit_rate": 0.0
+              },
+              {
+                "year": 2021,
+                "n_trades": 3,
+                "net_mean_bps": 179.6451828670523,
+                "net_sum_bps": 538.9355486011569,
+                "hit_rate": 0.6666666666666666
+              },
+              {
+                "year": 2022,
+                "n_trades": 2,
+                "net_mean_bps": -12.428437512607381,
+                "net_sum_bps": -24.856875025214762,
+                "hit_rate": 0.5
+              },
+              {
+                "year": 2023,
+                "n_trades": 2,
+                "net_mean_bps": 68.95909280504794,
+                "net_sum_bps": 137.9181856100959,
+                "hit_rate": 1.0
+              },
+              {
+                "year": 2024,
+                "n_trades": 2,
+                "net_mean_bps": 48.513108903913995,
+                "net_sum_bps": 97.02621780782799,
+                "hit_rate": 1.0
+              }
+            ]
+          },
+          "E1_conf_weighted_prior": {
+            "status": "ok",
+            "variant_name": "E1_conf_weighted_prior",
+            "n_eval_events": 83,
+            "n_trades": 34,
+            "active_fraction": 0.40963855421686746,
+            "long_fraction_of_trades": 0.4117647058823529,
+            "avg_abs_position": 1.0,
+            "gross_mean_all_bps": 4.015260894557789,
+            "net_mean_all_bps": 3.093574147569838,
+            "net_mean_per_trade_bps": 7.551960419067548,
+            "gross_sharpe_ann": 0.15355928321825885,
+            "net_sharpe_ann": 0.11841388137475888,
+            "t_stat_all": 0.3814140345617777,
+            "t_stat_trades": 0.3785316638216384,
+            "hit_rate_trades": 0.5294117647058824,
+            "max_drawdown": -0.06738527440685471,
+            "dsr_z": -1.9550777172392486,
+            "dsr_prob": 0.025286948943000098,
+            "bootstrap": {
+              "boot_mean_ci_low": -0.0017034881688751254,
+              "boot_mean_ci_high": 0.0020850155425720654,
+              "boot_sharpe_ci_low": -0.6027790907268291,
+              "boot_sharpe_ci_high": 0.831004716550294,
+              "boot_p_value_gt0": 0.348
+            },
+            "early_2014_2019_trade_bps": -25.09642590904587,
+            "early_2014_2019_n_trades": 22,
+            "late_2020_2024_trade_bps": 67.40733535394212,
+            "late_2020_2024_n_trades": 12,
+            "yearly_breakdown": [
+              {
+                "year": 2014,
+                "n_trades": 3,
+                "net_mean_bps": -64.3645281329616,
+                "net_sum_bps": -193.0935843988848,
+                "hit_rate": 0.3333333333333333
+              },
+              {
+                "year": 2015,
+                "n_trades": 4,
+                "net_mean_bps": -6.724502324938455,
+                "net_sum_bps": -26.89800929975382,
+                "hit_rate": 0.5
+              },
+              {
+                "year": 2016,
+                "n_trades": 5,
+                "net_mean_bps": -32.87347072784876,
+                "net_sum_bps": -164.36735363924382,
+                "hit_rate": 0.4
+              },
+              {
+                "year": 2017,
+                "n_trades": 4,
+                "net_mean_bps": 1.9986210827288846,
+                "net_sum_bps": 7.9944843309155385,
+                "hit_rate": 0.5
+              },
+              {
+                "year": 2018,
+                "n_trades": 2,
+                "net_mean_bps": 13.977099104482727,
+                "net_sum_bps": 27.954198208965455,
+                "hit_rate": 0.5
+              },
+              {
+                "year": 2019,
+                "n_trades": 4,
+                "net_mean_bps": -50.92777630025188,
+                "net_sum_bps": -203.7111052010075,
+                "hit_rate": 0.5
+              },
+              {
+                "year": 2020,
+                "n_trades": 2,
+                "net_mean_bps": -30.480932276511748,
+                "net_sum_bps": -60.961864553023496,
+                "hit_rate": 0.0
+              },
+              {
+                "year": 2021,
+                "n_trades": 3,
+                "net_mean_bps": 179.6451828670523,
+                "net_sum_bps": 538.9355486011569,
+                "hit_rate": 0.6666666666666666
+              },
+              {
+                "year": 2022,
+                "n_trades": 3,
+                "net_mean_bps": 31.989978927082717,
+                "net_sum_bps": 95.96993678124815,
+                "hit_rate": 0.6666666666666666
+              },
+              {
+                "year": 2023,
+                "n_trades": 2,
+                "net_mean_bps": 68.95909280504794,
+                "net_sum_bps": 137.9181856100959,
+                "hit_rate": 1.0
+              },
+              {
+                "year": 2024,
+                "n_trades": 2,
+                "net_mean_bps": 48.513108903913995,
+                "net_sum_bps": 97.02621780782799,
+                "hit_rate": 1.0
+              }
+            ]
+          },
+          "E2_continuous_sizing": {
+            "status": "ok",
+            "variant_name": "E2_continuous_sizing",
+            "n_eval_events": 83,
+            "n_trades": 59,
+            "active_fraction": 0.7108433734939759,
+            "long_fraction_of_trades": 0.288135593220339,
+            "avg_abs_position": 0.5042728213310311,
+            "gross_mean_all_bps": 11.23310946378687,
+            "net_mean_all_bps": 10.426576728465253,
+            "net_mean_per_trade_bps": 14.66789607563756,
+            "gross_sharpe_ann": 0.46327710608382083,
+            "net_sharpe_ann": 0.4313385978175357,
+            "t_stat_all": 1.3893522697320781,
+            "t_stat_trades": 1.3925854084204035,
+            "hit_rate_trades": 0.5084745762711864,
+            "max_drawdown": -0.02017586657977466,
+            "dsr_z": -1.0655801277957981,
+            "dsr_prob": 0.14330674315493624,
+            "bootstrap": {
+              "boot_mean_ci_low": 5.974084521272826e-05,
+              "boot_mean_ci_high": 0.0019138794064310271,
+              "boot_sharpe_ci_low": 0.03600430706979137,
+              "boot_sharpe_ci_high": 0.666200576546644,
+              "boot_p_value_gt0": 0.02
+            },
+            "early_2014_2019_trade_bps": -2.5890698241399406,
+            "early_2014_2019_n_trades": 33,
+            "late_2020_2024_trade_bps": 36.5709681792013,
+            "late_2020_2024_n_trades": 26,
+            "yearly_breakdown": [
+              {
+                "year": 2014,
+                "n_trades": 5,
+                "net_mean_bps": -7.949924727037519,
+                "net_sum_bps": -39.7496236351876,
+                "hit_rate": 0.4
+              },
+              {
+                "year": 2015,
+                "n_trades": 6,
+                "net_mean_bps": 16.98026987979195,
+                "net_sum_bps": 101.8816192787517,
+                "hit_rate": 0.5
+              },
+              {
+                "year": 2016,
+                "n_trades": 6,
+                "net_mean_bps": -5.2224221100612915,
+                "net_sum_bps": -31.334532660367746,
+                "hit_rate": 0.3333333333333333
+              },
+              {
+                "year": 2017,
+                "n_trades": 6,
+                "net_mean_bps": -3.332623731419906,
+                "net_sum_bps": -19.995742388519435,
+                "hit_rate": 0.6666666666666666
+              },
+              {
+                "year": 2018,
+                "n_trades": 4,
+                "net_mean_bps": 18.511546430565428,
+                "net_sum_bps": 74.04618572226171,
+                "hit_rate": 0.75
+              },
+              {
+                "year": 2019,
+                "n_trades": 6,
+                "net_mean_bps": -28.381201752259443,
+                "net_sum_bps": -170.28721051355666,
+                "hit_rate": 0.3333333333333333
+              },
+              {
+                "year": 2020,
+                "n_trades": 7,
+                "net_mean_bps": 28.062475762076964,
+                "net_sum_bps": 196.43733033453876,
+                "hit_rate": 0.2857142857142857
+              },
+              {
+                "year": 2021,
+                "n_trades": 5,
+                "net_mean_bps": 107.06853121937529,
+                "net_sum_bps": 535.3426560968765,
+                "hit_rate": 0.4
+              },
+              {
+                "year": 2022,
+                "n_trades": 5,
+                "net_mean_bps": 39.491163232134845,
+                "net_sum_bps": 197.45581616067423,
+                "hit_rate": 0.6
+              },
+              {
+                "year": 2023,
+                "n_trades": 6,
+                "net_mean_bps": -8.04708735414652,
+                "net_sum_bps": -48.28252412487912,
+                "hit_rate": 0.6666666666666666
+              },
+              {
+                "year": 2024,
+                "n_trades": 3,
+                "net_mean_bps": 23.297298064007833,
+                "net_sum_bps": 69.8918941920235,
+                "hit_rate": 1.0
+              }
+            ]
+          },
+          "E3a_consensus_weighted": {
+            "status": "ok",
+            "variant_name": "E3a_consensus_weighted",
+            "n_eval_events": 83,
+            "n_trades": 39,
+            "active_fraction": 0.46987951807228917,
+            "long_fraction_of_trades": 0.358974358974359,
+            "avg_abs_position": 0.6730769230769231,
+            "gross_mean_all_bps": 13.186520277508997,
+            "net_mean_all_bps": 12.474923891966831,
+            "net_mean_per_trade_bps": 26.549197000852484,
+            "gross_sharpe_ann": 0.475480025105309,
+            "net_sharpe_ann": 0.45126190072271555,
+            "t_stat_all": 1.453525720130275,
+            "t_stat_trades": 1.464940534146714,
+            "hit_rate_trades": 0.5128205128205128,
+            "max_drawdown": -0.024642379656640068,
+            "dsr_z": -1.0469956290704394,
+            "dsr_prob": 0.14755079706207042,
+            "bootstrap": {
+              "boot_mean_ci_low": -0.00035777688401498743,
+              "boot_mean_ci_high": 0.0032053837817008226,
+              "boot_sharpe_ci_low": -0.18805168793071747,
+              "boot_sharpe_ci_high": 0.9035521554796855,
+              "boot_p_value_gt0": 0.121
+            },
+            "early_2014_2019_trade_bps": -9.15362292940434,
+            "early_2014_2019_n_trades": 23,
+            "late_2020_2024_trade_bps": 77.87200065059668,
+            "late_2020_2024_n_trades": 16,
+            "yearly_breakdown": [
+              {
+                "year": 2014,
+                "n_trades": 3,
+                "net_mean_bps": -16.0911320332404,
+                "net_sum_bps": -48.2733960997212,
+                "hit_rate": 0.3333333333333333
+              },
+              {
+                "year": 2015,
+                "n_trades": 5,
+                "net_mean_bps": 13.19672013933555,
+                "net_sum_bps": 65.98360069667775,
+                "hit_rate": 0.6
+              },
+              {
+                "year": 2016,
+                "n_trades": 5,
+                "net_mean_bps": -14.4108330389698,
+                "net_sum_bps": -72.05416519484899,
+                "hit_rate": 0.4
+              },
+              {
+                "year": 2017,
+                "n_trades": 3,
+                "net_mean_bps": 12.930136993861924,
+                "net_sum_bps": 38.79041098158577,
+                "hit_rate": 0.3333333333333333
+              },
+              {
+                "year": 2018,
+                "n_trades": 2,
+                "net_mean_bps": 13.977099104482727,
+                "net_sum_bps": 27.954198208965455,
+                "hit_rate": 0.5
+              },
+              {
+                "year": 2019,
+                "n_trades": 5,
+                "net_mean_bps": -44.58679519379174,
+                "net_sum_bps": -222.93397596895866,
+                "hit_rate": 0.4
+              },
+              {
+                "year": 2020,
+                "n_trades": 4,
+                "net_mean_bps": 14.412836941105894,
+                "net_sum_bps": 57.651347764423576,
+                "hit_rate": 0.25
+              },
+              {
+                "year": 2021,
+                "n_trades": 3,
+                "net_mean_bps": 184.6495081244853,
+                "net_sum_bps": 553.9485243734558,
+                "hit_rate": 0.6666666666666666
+              },
+              {
+                "year": 2022,
+                "n_trades": 5,
+                "net_mean_bps": 94.43547964192287,
+                "net_sum_bps": 472.1773982096143,
+                "hit_rate": 0.6
+              },
+              {
+                "year": 2023,
+                "n_trades": 2,
+                "net_mean_bps": 68.95909280504794,
+                "net_sum_bps": 137.9181856100959,
+                "hit_rate": 1.0
+              },
+              {
+                "year": 2024,
+                "n_trades": 2,
+                "net_mean_bps": 12.128277225978499,
+                "net_sum_bps": 24.256554451956998,
+                "hit_rate": 1.0
+              }
+            ]
+          },
+          "E3a_consensus_strict": {
+            "status": "ok",
+            "variant_name": "E3a_consensus_strict",
+            "n_eval_events": 83,
+            "n_trades": 22,
+            "active_fraction": 0.26506024096385544,
+            "long_fraction_of_trades": 0.2727272727272727,
+            "avg_abs_position": 1.0,
+            "gross_mean_all_bps": 12.913683999836909,
+            "net_mean_all_bps": 12.317298457668235,
+            "net_mean_per_trade_bps": 46.46980781756652,
+            "gross_sharpe_ann": 0.47749579330793895,
+            "net_sharpe_ann": 0.45709638202735303,
+            "t_stat_all": 1.47231872841732,
+            "t_stat_trades": 1.5033579727020958,
+            "hit_rate_trades": 0.6363636363636364,
+            "max_drawdown": -0.02568164044656951,
+            "dsr_z": -1.0489344049947265,
+            "dsr_prob": 0.1471041546820233,
+            "bootstrap": {
+              "boot_mean_ci_low": -0.00016753605186059858,
+              "boot_mean_ci_high": 0.0032269612337541657,
+              "boot_sharpe_ci_low": -0.09233773252043768,
+              "boot_sharpe_ci_high": 0.9119186683861055,
+              "boot_p_value_gt0": 0.068
+            },
+            "early_2014_2019_trade_bps": -9.008964005241314,
+            "early_2014_2019_n_trades": 13,
+            "late_2020_2024_trade_bps": 126.60581156162229,
+            "late_2020_2024_n_trades": 9,
+            "yearly_breakdown": [
+              {
+                "year": 2015,
+                "n_trades": 1,
+                "net_mean_bps": 45.26115112369585,
+                "net_sum_bps": 45.26115112369585,
+                "hit_rate": 1.0
+              },
+              {
+                "year": 2016,
+                "n_trades": 4,
+                "net_mean_bps": -10.320775595012677,
+                "net_sum_bps": -41.28310238005071,
+                "hit_rate": 0.5
+              },
+              {
+                "year": 2017,
+                "n_trades": 2,
+                "net_mean_bps": 27.33116309012992,
+                "net_sum_bps": 54.66232618025984,
+                "hit_rate": 0.5
+              },
+              {
+                "year": 2018,
+                "n_trades": 2,
+                "net_mean_bps": 13.977099104482727,
+                "net_sum_bps": 27.954198208965455,
+                "hit_rate": 0.5
+              },
+              {
+                "year": 2019,
+                "n_trades": 4,
+                "net_mean_bps": -50.92777630025188,
+                "net_sum_bps": -203.7111052010075,
+                "hit_rate": 0.5
+              },
+              {
+                "year": 2020,
+                "n_trades": 1,
+                "net_mean_bps": -54.603732023333606,
+                "net_sum_bps": -54.603732023333606,
+                "hit_rate": 0.0
+              },
+              {
+                "year": 2021,
+                "n_trades": 2,
+                "net_mean_bps": 279.47642481544443,
+                "net_sum_bps": 558.9528496308889,
+                "hit_rate": 1.0
+              },
+              {
+                "year": 2022,
+                "n_trades": 4,
+                "net_mean_bps": 124.29625020923739,
+                "net_sum_bps": 497.18500083694954,
+                "hit_rate": 0.75
+              },
+              {
+                "year": 2023,
+                "n_trades": 2,
+                "net_mean_bps": 68.95909280504794,
+                "net_sum_bps": 137.9181856100959,
+                "hit_rate": 1.0
+              }
+            ]
+          },
+          "E3b_ret0_underreaction": {
+            "status": "ok",
+            "variant_name": "E3b_ret0_underreaction",
+            "n_eval_events": 83,
+            "n_trades": 20,
+            "active_fraction": 0.24096385542168675,
+            "long_fraction_of_trades": 0.2,
+            "avg_abs_position": 1.0,
+            "gross_mean_all_bps": 4.740703502060086,
+            "net_mean_all_bps": 4.19853482736129,
+            "net_mean_per_trade_bps": 17.423919533549356,
+            "gross_sharpe_ann": 0.13794145221367005,
+            "net_sharpe_ann": 0.12226585040968306,
+            "t_stat_all": 0.39382132189634056,
+            "t_stat_trades": 0.38733858793182274,
+            "hit_rate_trades": 0.35,
+            "max_drawdown": -0.08898399584413663,
+            "dsr_z": -2.0565823983856966,
+            "dsr_prob": 0.01986320639388539,
+            "bootstrap": {
+              "boot_mean_ci_low": -0.001828958627599691,
+              "boot_mean_ci_high": 0.0024131187623519694,
+              "boot_sharpe_ci_low": -0.8525861914395957,
+              "boot_sharpe_ci_high": 0.5837840483481062,
+              "boot_p_value_gt0": 0.313
+            },
+            "early_2014_2019_trade_bps": -88.54333261895256,
+            "early_2014_2019_n_trades": 10,
+            "late_2020_2024_trade_bps": 123.39117168605125,
+            "late_2020_2024_n_trades": 10,
+            "yearly_breakdown": [
+              {
+                "year": 2014,
+                "n_trades": 1,
+                "net_mean_bps": -242.91878047939832,
+                "net_sum_bps": -242.91878047939832,
+                "hit_rate": 0.0
+              },
+              {
+                "year": 2015,
+                "n_trades": 2,
+                "net_mean_bps": -27.05822005773819,
+                "net_sum_bps": -54.11644011547638,
+                "hit_rate": 0.5
+              },
+              {
+                "year": 2016,
+                "n_trades": 1,
+                "net_mean_bps": -123.08425125919311,
+                "net_sum_bps": -123.08425125919311,
+                "hit_rate": 0.0
+              },
+              {
+                "year": 2017,
+                "n_trades": 2,
+                "net_mean_bps": -1.461758164769374,
+                "net_sum_bps": -2.923516329538748,
+                "hit_rate": 0.5
+              },
+              {
+                "year": 2018,
+                "n_trades": 1,
+                "net_mean_bps": -138.3172432217691,
+                "net_sum_bps": -138.3172432217691,
+                "hit_rate": 0.0
+              },
+              {
+                "year": 2019,
+                "n_trades": 3,
+                "net_mean_bps": -108.02436492804996,
+                "net_sum_bps": -324.07309478414993,
+                "hit_rate": 0.0
+              },
+              {
+                "year": 2020,
+                "n_trades": 3,
+                "net_mean_bps": 133.59157321912832,
+                "net_sum_bps": 400.77471965738494,
+                "hit_rate": 0.3333333333333333
+              },
+              {
+                "year": 2021,
+                "n_trades": 3,
+                "net_mean_bps": 179.6451828670523,
+                "net_sum_bps": 538.9355486011569,
+                "hit_rate": 0.6666666666666666
+              },
+              {
+                "year": 2022,
+                "n_trades": 3,
+                "net_mean_bps": 59.2905698304694,
+                "net_sum_bps": 177.87170949140818,
+                "hit_rate": 0.3333333333333333
+              },
+              {
+                "year": 2023,
+                "n_trades": 1,
+                "net_mean_bps": 116.32973911056253,
+                "net_sum_bps": 116.32973911056253,
+                "hit_rate": 1.0
+              }
+            ]
+          },
+          "E3c_ret0_confirmation": {
+            "status": "ok",
+            "variant_name": "E3c_ret0_confirmation",
+            "n_eval_events": 83,
+            "n_trades": 19,
+            "active_fraction": 0.2289156626506024,
+            "long_fraction_of_trades": 0.5263157894736842,
+            "avg_abs_position": 1.0,
+            "gross_mean_all_bps": 9.264325608465176,
+            "net_mean_all_bps": 8.74926536750132,
+            "net_mean_per_trade_bps": 38.22047502645314,
+            "gross_sharpe_ann": 0.6993208927654672,
+            "net_sharpe_ann": 0.6680097939942886,
+            "t_stat_all": 2.151676034060432,
+            "t_stat_trades": 2.3413933198751438,
+            "hit_rate_trades": 0.6842105263157895,
+            "max_drawdown": -0.016891093085884767,
+            "dsr_z": -0.2313072581675517,
+            "dsr_prob": 0.40853805418455647,
+            "bootstrap": {
+              "boot_mean_ci_low": 0.000287687214332268,
+              "boot_mean_ci_high": 0.0014481839705389995,
+              "boot_sharpe_ci_low": 0.22419819707268296,
+              "boot_sharpe_ci_high": 1.1455023384121417,
+              "boot_p_value_gt0": 0.0
+            },
+            "early_2014_2019_trade_bps": 30.357662529902875,
+            "early_2014_2019_n_trades": 13,
+            "late_2020_2024_trade_bps": 55.25656876897872,
+            "late_2020_2024_n_trades": 6,
+            "yearly_breakdown": [
+              {
+                "year": 2014,
+                "n_trades": 2,
+                "net_mean_bps": 24.912598040256775,
+                "net_sum_bps": 49.82519608051355,
+                "hit_rate": 0.5
+              },
+              {
+                "year": 2015,
+                "n_trades": 3,
+                "net_mean_bps": 60.75579651036661,
+                "net_sum_bps": 182.26738953109984,
+                "hit_rate": 0.6666666666666666
+              },
+              {
+                "year": 2016,
+                "n_trades": 4,
+                "net_mean_bps": -10.320775595012677,
+                "net_sum_bps": -41.28310238005071,
+                "hit_rate": 0.5
+              },
+              {
+                "year": 2017,
+                "n_trades": 1,
+                "net_mean_bps": -5.901818284897689,
+                "net_sum_bps": -5.901818284897689,
+                "hit_rate": 0.0
+              },
+              {
+                "year": 2018,
+                "n_trades": 1,
+                "net_mean_bps": 166.27144143073457,
+                "net_sum_bps": 166.27144143073457,
+                "hit_rate": 1.0
+              },
+              {
+                "year": 2019,
+                "n_trades": 2,
+                "net_mean_bps": 21.735253255668912,
+                "net_sum_bps": 43.470506511337824,
+                "hit_rate": 1.0
+              },
+              {
+                "year": 2020,
+                "n_trades": 1,
+                "net_mean_bps": -6.358132529689889,
+                "net_sum_bps": -6.358132529689889,
+                "hit_rate": 0.0
+              },
+              {
+                "year": 2022,
+                "n_trades": 2,
+                "net_mean_bps": 109.6414404181004,
+                "net_sum_bps": 219.2828808362008,
+                "hit_rate": 1.0
+              },
+              {
+                "year": 2023,
+                "n_trades": 1,
+                "net_mean_bps": 21.588446499533372,
+                "net_sum_bps": 21.588446499533372,
+                "hit_rate": 1.0
+              },
+              {
+                "year": 2024,
+                "n_trades": 2,
+                "net_mean_bps": 48.513108903913995,
+                "net_sum_bps": 97.02621780782799,
+                "hit_rate": 1.0
+              }
+            ]
+          },
+          "E4_beta_ls_base": {
+            "status": "ok",
+            "variant_name": "E4_beta_ls_base",
+            "n_eval_events": 83,
+            "n_trades": 39,
+            "active_fraction": 0.46987951807228917,
+            "long_fraction_of_trades": 0.358974358974359,
+            "avg_abs_position": 1.0,
+            "gross_mean_all_bps": 14.75262486717637,
+            "net_mean_all_bps": 8.395447467340842,
+            "net_mean_per_trade_bps": 17.867234353571526,
+            "gross_sharpe_ann": 0.3357826765636293,
+            "net_sharpe_ann": 0.19204360076180613,
+            "t_stat_all": 0.6185771780127236,
+            "t_stat_trades": 0.6159305024784315,
+            "hit_rate_trades": 0.46153846153846156,
+            "max_drawdown": -0.07840630010481298,
+            "dsr_z": -1.780527636493237,
+            "dsr_prob": 0.03749482529837761,
+            "bootstrap": {
+              "boot_mean_ci_low": -0.0021819417646765653,
+              "boot_mean_ci_high": 0.0040505703358963705,
+              "boot_sharpe_ci_low": -0.5636791925578651,
+              "boot_sharpe_ci_high": 0.8286025142952654,
+              "boot_p_value_gt0": 0.34
+            },
+            "early_2014_2019_trade_bps": -16.856698178909614,
+            "early_2014_2019_n_trades": 23,
+            "late_2020_2024_trade_bps": 67.78288736901318,
+            "late_2020_2024_n_trades": 16,
+            "yearly_breakdown": [
+              {
+                "year": 2014,
+                "n_trades": 3,
+                "net_mean_bps": -39.65583687745757,
+                "net_sum_bps": -118.96751063237272,
+                "hit_rate": 0.3333333333333333
+              },
+              {
+                "year": 2015,
+                "n_trades": 5,
+                "net_mean_bps": -40.11450568764227,
+                "net_sum_bps": -200.57252843821135,
+                "hit_rate": 0.6
+              },
+              {
+                "year": 2016,
+                "n_trades": 5,
+                "net_mean_bps": -5.587234505600592,
+                "net_sum_bps": -27.93617252800296,
+                "hit_rate": 0.4
+              },
+              {
+                "year": 2017,
+                "n_trades": 3,
+                "net_mean_bps": 81.37911518481481,
+                "net_sum_bps": 244.13734555444444,
+                "hit_rate": 0.6666666666666666
+              },
+              {
+                "year": 2018,
+                "n_trades": 2,
+                "net_mean_bps": 107.39065773388533,
+                "net_sum_bps": 214.78131546777067,
+                "hit_rate": 0.5
+              },
+              {
+                "year": 2019,
+                "n_trades": 5,
+                "net_mean_bps": -99.82930150770983,
+                "net_sum_bps": -499.1465075385492,
+                "hit_rate": 0.0
+              },
+              {
+                "year": 2020,
+                "n_trades": 4,
+                "net_mean_bps": -58.58849242216821,
+                "net_sum_bps": -234.35396968867283,
+                "hit_rate": 0.5
+              },
+              {
+                "year": 2021,
+                "n_trades": 3,
+                "net_mean_bps": 154.76309553995657,
+                "net_sum_bps": 464.28928661986964,
+                "hit_rate": 0.6666666666666666
+              },
+              {
+                "year": 2022,
+                "n_trades": 5,
+                "net_mean_bps": 164.18781928145395,
+                "net_sum_bps": 820.9390964072697,
+                "hit_rate": 0.6
+              },
+              {
+                "year": 2023,
+                "n_trades": 2,
+                "net_mean_bps": 16.62524523234425,
+                "net_sum_bps": 33.2504904646885,
+                "hit_rate": 0.5
+              },
+              {
+                "year": 2024,
+                "n_trades": 2,
+                "net_mean_bps": 0.2006470505278371,
+                "net_sum_bps": 0.4012941010556742,
+                "hit_rate": 0.5
+              }
+            ]
+          },
+          "E4_beta_ls_continuous": {
+            "status": "ok",
+            "variant_name": "E4_beta_ls_continuous",
+            "n_eval_events": 83,
+            "n_trades": 59,
+            "active_fraction": 0.7108433734939759,
+            "long_fraction_of_trades": 0.288135593220339,
+            "avg_abs_position": 0.5042728213310311,
+            "gross_mean_all_bps": 7.444066050810734,
+            "net_mean_all_bps": 2.6150539546879625,
+            "net_mean_per_trade_bps": 3.6788047159169652,
+            "gross_sharpe_ann": 0.22008637245263957,
+            "net_sharpe_ann": 0.07773973504304191,
+            "t_stat_all": 0.25040160532100125,
+            "t_stat_trades": 0.24981860117998034,
+            "hit_rate_trades": 0.4406779661016949,
+            "max_drawdown": -0.07207759465813768,
+            "dsr_z": -2.1322762859189717,
+            "dsr_prob": 0.01649207017464599,
+            "bootstrap": {
+              "boot_mean_ci_low": -0.0017394728453118808,
+              "boot_mean_ci_high": 0.0024262301591355066,
+              "boot_sharpe_ci_low": -0.5739622694137263,
+              "boot_sharpe_ci_high": 0.6285214795424457,
+              "boot_p_value_gt0": 0.39
+            },
+            "early_2014_2019_trade_bps": -8.209623745212395,
+            "early_2014_2019_n_trades": 33,
+            "late_2020_2024_trade_bps": 18.767963916581152,
+            "late_2020_2024_n_trades": 26,
+            "yearly_breakdown": [
+              {
+                "year": 2014,
+                "n_trades": 5,
+                "net_mean_bps": 2.9154232408898983,
+                "net_sum_bps": 14.577116204449494,
+                "hit_rate": 0.4
+              },
+              {
+                "year": 2015,
+                "n_trades": 6,
+                "net_mean_bps": -24.549858544622953,
+                "net_sum_bps": -147.29915126773773,
+                "hit_rate": 0.5
+              },
+              {
+                "year": 2016,
+                "n_trades": 6,
+                "net_mean_bps": -2.8849502433372893,
+                "net_sum_bps": -17.309701460023735,
+                "hit_rate": 0.5
+              },
+              {
+                "year": 2017,
+                "n_trades": 6,
+                "net_mean_bps": 14.474867121146756,
+                "net_sum_bps": 86.84920272688053,
+                "hit_rate": 0.6666666666666666
+              },
+              {
+                "year": 2018,
+                "n_trades": 4,
+                "net_mean_bps": 45.48859911540754,
+                "net_sum_bps": 181.95439646163015,
+                "hit_rate": 0.5
+              },
+              {
+                "year": 2019,
+                "n_trades": 6,
+                "net_mean_bps": -64.94824104286795,
+                "net_sum_bps": -389.68944625720775,
+                "hit_rate": 0.0
+              },
+              {
+                "year": 2020,
+                "n_trades": 7,
+                "net_mean_bps": -46.37442966322799,
+                "net_sum_bps": -324.62100764259594,
+                "hit_rate": 0.42857142857142855
+              },
+              {
+                "year": 2021,
+                "n_trades": 5,
+                "net_mean_bps": 92.12703416816647,
+                "net_sum_bps": 460.63517084083236,
+                "hit_rate": 0.4
+              },
+              {
+                "year": 2022,
+                "n_trades": 5,
+                "net_mean_bps": 118.32149592039987,
+                "net_sum_bps": 591.6074796019993,
+                "hit_rate": 0.6
+              },
+              {
+                "year": 2023,
+                "n_trades": 6,
+                "net_mean_bps": -39.71996996758212,
+                "net_sum_bps": -238.3198198054927,
+                "hit_rate": 0.3333333333333333
+              },
+              {
+                "year": 2024,
+                "n_trades": 3,
+                "net_mean_bps": -0.4449203878777319,
+                "net_sum_bps": -1.3347611636331957,
+                "hit_rate": 0.6666666666666666
+              }
+            ]
+          },
+          "E_comb_E1_E2": {
+            "status": "ok",
+            "variant_name": "E_comb_E1_E2",
+            "n_eval_events": 83,
+            "n_trades": 58,
+            "active_fraction": 0.6987951807228916,
+            "long_fraction_of_trades": 0.27586206896551724,
+            "avg_abs_position": 0.4874714560873182,
+            "gross_mean_all_bps": 7.817694115749177,
+            "net_mean_all_bps": 7.051248031178151,
+            "net_mean_per_trade_bps": 10.090579079099768,
+            "gross_sharpe_ann": 0.3532008079691201,
+            "net_sharpe_ann": 0.3195078658944975,
+            "t_stat_all": 1.0291427220374891,
+            "t_stat_trades": 1.0293035557839112,
+            "hit_rate_trades": 0.46551724137931033,
+            "max_drawdown": -0.03096594437170741,
+            "dsr_z": -1.4801555408734512,
+            "dsr_prob": 0.06941587107837094,
+            "bootstrap": {
+              "boot_mean_ci_low": -0.00027650959505849063,
+              "boot_mean_ci_high": 0.0015560983926105458,
+              "boot_sharpe_ci_low": -0.15472672633272938,
+              "boot_sharpe_ci_high": 0.6847755684115829,
+              "boot_p_value_gt0": 0.089
+            },
+            "early_2014_2019_trade_bps": -7.1540830250567495,
+            "early_2014_2019_n_trades": 32,
+            "late_2020_2024_trade_bps": 31.314778591907793,
+            "late_2020_2024_n_trades": 26,
+            "yearly_breakdown": [
+              {
+                "year": 2014,
+                "n_trades": 5,
+                "net_mean_bps": -17.093822745193727,
+                "net_sum_bps": -85.46911372596864,
+                "hit_rate": 0.4
+              },
+              {
+                "year": 2015,
+                "n_trades": 6,
+                "net_mean_bps": 12.368527822770412,
+                "net_sum_bps": 74.21116693662248,
+                "hit_rate": 0.5
+              },
+              {
+                "year": 2016,
+                "n_trades": 6,
+                "net_mean_bps": -9.009887636193787,
+                "net_sum_bps": -54.05932581716272,
+                "hit_rate": 0.3333333333333333
+              },
+              {
+                "year": 2017,
+                "n_trades": 5,
+                "net_mean_bps": -0.21975067672545898,
+                "net_sum_bps": -1.098753383627295,
+                "hit_rate": 0.6
+              },
+              {
+                "year": 2018,
+                "n_trades": 4,
+                "net_mean_bps": 7.255166269819341,
+                "net_sum_bps": 29.020665079277364,
+                "hit_rate": 0.5
+              },
+              {
+                "year": 2019,
+                "n_trades": 6,
+                "net_mean_bps": -31.922549315159536,
+                "net_sum_bps": -191.53529589095723,
+                "hit_rate": 0.3333333333333333
+              },
+              {
+                "year": 2020,
+                "n_trades": 7,
+                "net_mean_bps": 20.14344428529594,
+                "net_sum_bps": 141.00410999707157,
+                "hit_rate": 0.2857142857142857
+              },
+              {
+                "year": 2021,
+                "n_trades": 6,
+                "net_mean_bps": 87.07607123976368,
+                "net_sum_bps": 522.4564274385822,
+                "hit_rate": 0.3333333333333333
+              },
+              {
+                "year": 2022,
+                "n_trades": 5,
+                "net_mean_bps": 18.978726438223852,
+                "net_sum_bps": 94.89363219111925,
+                "hit_rate": 0.6
+              },
+              {
+                "year": 2023,
+                "n_trades": 6,
+                "net_mean_bps": -0.1002504605641637,
+                "net_sum_bps": -0.6015027633849822,
+                "hit_rate": 0.6666666666666666
+              },
+              {
+                "year": 2024,
+                "n_trades": 2,
+                "net_mean_bps": 28.215788263107317,
+                "net_sum_bps": 56.431576526214634,
+                "hit_rate": 1.0
+              }
+            ]
+          },
+          "E_comb_E1_E2_E3b_under": {
+            "status": "ok",
+            "variant_name": "E_comb_E1_E2_E3b_under",
+            "n_eval_events": 83,
+            "n_trades": 30,
+            "active_fraction": 0.3614457831325301,
+            "long_fraction_of_trades": 0.16666666666666666,
+            "avg_abs_position": 0.458916611796984,
+            "gross_mean_all_bps": 0.9757824979120683,
+            "net_mean_all_bps": 0.6025671810892199,
+            "net_mean_per_trade_bps": 1.6671025343468424,
+            "gross_sharpe_ann": 0.047555064852848786,
+            "net_sharpe_ann": 0.02941623288643962,
+            "t_stat_all": 0.0947504121693066,
+            "t_stat_trades": 0.09373323462234963,
+            "hit_rate_trades": 0.3333333333333333,
+            "max_drawdown": -0.049770707019194727,
+            "dsr_z": -2.3057790998252465,
+            "dsr_prob": 0.010561489316747497,
+            "bootstrap": {
+              "boot_mean_ci_low": -0.0008564293468211146,
+              "boot_mean_ci_high": 0.0008727739120241818,
+              "boot_sharpe_ci_low": -0.6662350509833037,
+              "boot_sharpe_ci_high": 0.3485643142471442,
+              "boot_p_value_gt0": 0.423
+            },
+            "early_2014_2019_trade_bps": -31.15830157585949,
+            "early_2014_2019_n_trades": 16,
+            "late_2020_2024_trade_bps": 39.18185008886838,
+            "late_2020_2024_n_trades": 14,
+            "yearly_breakdown": [
+              {
+                "year": 2014,
+                "n_trades": 3,
+                "net_mean_bps": -49.682632999844195,
+                "net_sum_bps": -149.0478989995326,
+                "hit_rate": 0.3333333333333333
+              },
+              {
+                "year": 2015,
+                "n_trades": 3,
+                "net_mean_bps": -0.8392180524688664,
+                "net_sum_bps": -2.517654157406599,
+                "hit_rate": 0.3333333333333333
+              },
+              {
+                "year": 2016,
+                "n_trades": 1,
+                "net_mean_bps": -61.61055830005001,
+                "net_sum_bps": -61.61055830005001,
+                "hit_rate": 0.0
+              },
+              {
+                "year": 2017,
+                "n_trades": 3,
+                "net_mean_bps": -1.3550492090448474,
+                "net_sum_bps": -4.065147627134542,
+                "hit_rate": 0.6666666666666666
+              },
+              {
+                "year": 2018,
+                "n_trades": 2,
+                "net_mean_bps": -27.365920463058085,
+                "net_sum_bps": -54.73184092611617,
+                "hit_rate": 0.5
+              },
+              {
+                "year": 2019,
+                "n_trades": 4,
+                "net_mean_bps": -56.63993130087799,
+                "net_sum_bps": -226.55972520351196,
+                "hit_rate": 0.0
+              },
+              {
+                "year": 2020,
+                "n_trades": 5,
+                "net_mean_bps": 22.69726135837953,
+                "net_sum_bps": 113.48630679189765,
+                "hit_rate": 0.2
+              },
+              {
+                "year": 2021,
+                "n_trades": 3,
+                "net_mean_bps": 179.79793342524678,
+                "net_sum_bps": 539.3938002757403,
+                "hit_rate": 0.6666666666666666
+              },
+              {
+                "year": 2022,
+                "n_trades": 3,
+                "net_mean_bps": -23.614873934106473,
+                "net_sum_bps": -70.84462180231942,
+                "hit_rate": 0.3333333333333333
+              },
+              {
+                "year": 2023,
+                "n_trades": 3,
+                "net_mean_bps": -11.163194673720472,
+                "net_sum_bps": -33.48958402116142,
+                "hit_rate": 0.3333333333333333
+              }
+            ]
+          },
+          "E_comb_E1_E2_E3a_cons": {
+            "status": "ok",
+            "variant_name": "E_comb_E1_E2_E3a_cons",
+            "n_eval_events": 83,
+            "n_trades": 58,
+            "active_fraction": 0.6987951807228916,
+            "long_fraction_of_trades": 0.27586206896551724,
+            "avg_abs_position": 0.319803213523697,
+            "gross_mean_all_bps": 8.349500653199224,
+            "net_mean_all_bps": 7.846677528321605,
+            "net_mean_per_trade_bps": 11.2288661181154,
+            "gross_sharpe_ann": 0.4369193364099919,
+            "net_sharpe_ann": 0.4124352989223247,
+            "t_stat_all": 1.328464277425405,
+            "t_stat_trades": 1.3311569498426352,
+            "hit_rate_trades": 0.46551724137931033,
+            "max_drawdown": -0.014302244512519269,
+            "dsr_z": -1.2989615482355983,
+            "dsr_prob": 0.0969785627449713,
+            "bootstrap": {
+              "boot_mean_ci_low": -8.963757497207308e-06,
+              "boot_mean_ci_high": 0.0016208518460871745,
+              "boot_sharpe_ci_low": -0.008356389186066557,
+              "boot_sharpe_ci_high": 0.7421631737287387,
+              "boot_p_value_gt0": 0.051
+            },
+            "early_2014_2019_trade_bps": -2.532461402034891,
+            "early_2014_2019_n_trades": 32,
+            "late_2020_2024_trade_bps": 28.16588460445422,
+            "late_2020_2024_n_trades": 26,
+            "yearly_breakdown": [
+              {
+                "year": 2014,
+                "n_trades": 5,
+                "net_mean_bps": -4.273455686298432,
+                "net_sum_bps": -21.36727843149216,
+                "hit_rate": 0.4
+              },
+              {
+                "year": 2015,
+                "n_trades": 6,
+                "net_mean_bps": 8.558187998820612,
+                "net_sum_bps": 51.34912799292368,
+                "hit_rate": 0.5
+              },
+              {
+                "year": 2016,
+                "n_trades": 6,
+                "net_mean_bps": -0.3097073354791695,
+                "net_sum_bps": -1.8582440128750173,
+                "hit_rate": 0.3333333333333333
+              },
+              {
+                "year": 2017,
+                "n_trades": 5,
+                "net_mean_bps": 3.5144729069456506,
+                "net_sum_bps": 17.572364534728255,
+                "hit_rate": 0.6
+              },
+              {
+                "year": 2018,
+                "n_trades": 4,
+                "net_mean_bps": 3.210627435699803,
+                "net_sum_bps": 12.842509742799212,
+                "hit_rate": 0.5
+              },
+              {
+                "year": 2019,
+                "n_trades": 6,
+                "net_mean_bps": -23.26287411520008,
+                "net_sum_bps": -139.5772446912005,
+                "hit_rate": 0.3333333333333333
+              },
+              {
+                "year": 2020,
+                "n_trades": 7,
+                "net_mean_bps": 1.4963095262080384,
+                "net_sum_bps": 10.47416668345627,
+                "hit_rate": 0.2857142857142857
+              },
+              {
+                "year": 2021,
+                "n_trades": 6,
+                "net_mean_bps": 90.87452383561846,
+                "net_sum_bps": 545.2471430137108,
+                "hit_rate": 0.3333333333333333
+              },
+              {
+                "year": 2022,
+                "n_trades": 5,
+                "net_mean_bps": 21.38608865426434,
+                "net_sum_bps": 106.9304432713217,
+                "hit_rate": 0.6
+              },
+              {
+                "year": 2023,
+                "n_trades": 6,
+                "net_mean_bps": 9.258892102627872,
+                "net_sum_bps": 55.55335261576724,
+                "hit_rate": 0.6666666666666666
+              },
+              {
+                "year": 2024,
+                "n_trades": 2,
+                "net_mean_bps": 7.053947065776829,
+                "net_sum_bps": 14.107894131553659,
+                "hit_rate": 1.0
+              }
+            ]
+          },
+          "E_final_E2_E3c_confirm": {
+            "status": "ok",
+            "variant_name": "E_final_E2_E3c_confirm",
+            "n_eval_events": 83,
+            "n_trades": 28,
+            "active_fraction": 0.3373493975903614,
+            "long_fraction_of_trades": 0.39285714285714285,
+            "avg_abs_position": 0.5575258350595547,
+            "gross_mean_all_bps": 9.186034073285317,
+            "net_mean_all_bps": 8.762851812938909,
+            "net_mean_per_trade_bps": 25.975596445497477,
+            "gross_sharpe_ann": 0.9211631034131265,
+            "net_sharpe_ann": 0.892605916851891,
+            "t_stat_all": 2.8751056891946902,
+            "t_stat_trades": 3.1717994547768997,
+            "hit_rate_trades": 0.6785714285714286,
+            "max_drawdown": -0.009604802153654224,
+            "dsr_z": 0.6480242583964305,
+            "dsr_prob": 0.7415153697658208,
+            "bootstrap": {
+              "boot_mean_ci_low": 0.00031544860032773665,
+              "boot_mean_ci_high": 0.0014237685103322794,
+              "boot_sharpe_ci_low": 0.41393715959113786,
+              "boot_sharpe_ci_high": 1.2679959556855367,
+              "boot_p_value_gt0": 0.0
+            },
+            "early_2014_2019_trade_bps": 22.732037156896478,
+            "early_2014_2019_n_trades": 17,
+            "late_2020_2024_trade_bps": 30.9883698915172,
+            "late_2020_2024_n_trades": 11,
+            "yearly_breakdown": [
+              {
+                "year": 2014,
+                "n_trades": 2,
+                "net_mean_bps": 30.316859054348964,
+                "net_sum_bps": 60.63371810869793,
+                "hit_rate": 0.5
+              },
+              {
+                "year": 2015,
+                "n_trades": 3,
+                "net_mean_bps": 28.155774327447737,
+                "net_sum_bps": 84.4673229823432,
+                "hit_rate": 0.6666666666666666
+              },
+              {
+                "year": 2016,
+                "n_trades": 5,
+                "net_mean_bps": 3.87004254971508,
+                "net_sum_bps": 19.350212748575398,
+                "hit_rate": 0.4
+              },
+              {
+                "year": 2017,
+                "n_trades": 3,
+                "net_mean_bps": 1.0907148358985954,
+                "net_sum_bps": 3.2721445076957862,
+                "hit_rate": 0.6666666666666666
+              },
+              {
+                "year": 2018,
+                "n_trades": 2,
+                "net_mean_bps": 87.97811824144414,
+                "net_sum_bps": 175.95623648288827,
+                "hit_rate": 1.0
+              },
+              {
+                "year": 2019,
+                "n_trades": 2,
+                "net_mean_bps": 21.38249841851977,
+                "net_sum_bps": 42.76499683703954,
+                "hit_rate": 1.0
+              },
+              {
+                "year": 2020,
+                "n_trades": 2,
+                "net_mean_bps": 14.867934693392002,
+                "net_sum_bps": 29.735869386784003,
+                "hit_rate": 0.5
+              },
+              {
+                "year": 2021,
+                "n_trades": 2,
+                "net_mean_bps": -3.2686472609156985,
+                "net_sum_bps": -6.537294521831397,
+                "hit_rate": 0.0
+              },
+              {
+                "year": 2022,
+                "n_trades": 2,
+                "net_mean_bps": 100.50889634731504,
+                "net_sum_bps": 201.0177926946301,
+                "hit_rate": 1.0
+              },
+              {
+                "year": 2023,
+                "n_trades": 3,
+                "net_mean_bps": 18.250793357102054,
+                "net_sum_bps": 54.752380071306156,
+                "hit_rate": 1.0
+              },
+              {
+                "year": 2024,
+                "n_trades": 2,
+                "net_mean_bps": 30.95166058790018,
+                "net_sum_bps": 61.90332117580036,
+                "hit_rate": 1.0
+              }
+            ]
+          }
+        }
+      },
+      "raw_base_only": {
+        "status": "ok",
+        "variant_name": "E0_base_equal_50_50",
+        "n_eval_events": 83,
+        "n_trades": 39,
+        "active_fraction": 0.46987951807228917,
+        "long_fraction_of_trades": 0.358974358974359,
+        "avg_abs_position": 1.0,
+        "gross_mean_all_bps": 1.065619600663253,
+        "net_mean_all_bps": 0.008390685000600731,
+        "net_mean_per_trade_bps": 0.017857098847437664,
+        "gross_sharpe_ann": 0.028100142929392294,
+        "net_sharpe_ann": 0.0002212728968328228,
+        "t_stat_all": 0.0007127254620856381,
+        "t_stat_trades": 0.0007078054307931396,
+        "hit_rate_trades": 0.4358974358974359,
+        "max_drawdown": -0.10077120590002475,
+        "dsr_z": -0.5190720287912637,
+        "dsr_prob": 0.3018552565567521,
+        "bootstrap": {
+          "boot_mean_ci_low": -0.0024331051317508117,
+          "boot_mean_ci_high": 0.0018287533452529682,
+          "boot_sharpe_ci_low": -0.78357513740203,
+          "boot_sharpe_ci_high": 0.44253930423289006,
+          "boot_p_value_gt0": 0.426
+        },
+        "early_2014_2019_trade_bps": -37.304959998822575,
+        "early_2014_2019_n_trades": 25,
+        "late_2020_2024_trade_bps": 66.66574477325817,
+        "late_2020_2024_n_trades": 14,
+        "yearly_breakdown": [
+          {
+            "year": 2014,
+            "n_trades": 3,
+            "net_mean_bps": -64.3645281329616,
+            "net_sum_bps": -193.0935843988848,
+            "hit_rate": 0.3333333333333333
+          },
+          {
+            "year": 2015,
+            "n_trades": 4,
+            "net_mean_bps": -54.78180741414148,
+            "net_sum_bps": -219.12722965656593,
+            "hit_rate": 0.25
+          },
+          {
+            "year": 2016,
+            "n_trades": 6,
+            "net_mean_bps": -44.1211887748685,
+            "net_sum_bps": -264.727132649211,
+            "hit_rate": 0.3333333333333333
+          },
+          {
+            "year": 2017,
+            "n_trades": 5,
+            "net_mean_bps": -0.6055326404112151,
+            "net_sum_bps": -3.027663202056076,
+            "hit_rate": 0.4
+          },
+          {
+            "year": 2018,
+            "n_trades": 2,
+            "net_mean_bps": 13.977099104482727,
+            "net_sum_bps": 27.954198208965455,
+            "hit_rate": 0.5
+          },
+          {
+            "year": 2019,
+            "n_trades": 5,
+            "net_mean_bps": -56.120517654562406,
+            "net_sum_bps": -280.60258827281206,
+            "hit_rate": 0.4
+          },
+          {
+            "year": 2020,
+            "n_trades": 4,
+            "net_mean_bps": 98.60414678192377,
+            "net_sum_bps": 394.4165871276951,
+            "hit_rate": 0.25
+          },
+          {
+            "year": 2021,
+            "n_trades": 2,
+            "net_mean_bps": 279.47642481544443,
+            "net_sum_bps": 558.9528496308889,
+            "hit_rate": 1.0
+          },
+          {
+            "year": 2022,
+            "n_trades": 3,
+            "net_mean_bps": 110.34309597631032,
+            "net_sum_bps": 331.02928792893096,
+            "hit_rate": 0.6666666666666666
+          },
+          {
+            "year": 2023,
+            "n_trades": 2,
+            "net_mean_bps": -164.0499019012423,
+            "net_sum_bps": -328.0998038024846,
+            "hit_rate": 0.5
+          },
+          {
+            "year": 2024,
+            "n_trades": 3,
+            "net_mean_bps": -7.659498019805319,
+            "net_sum_bps": -22.978494059415958,
+            "hit_rate": 0.6666666666666666
+          }
+        ]
+      },
+      "anonymization_delta": {
+        "raw_metric": 0.0002212728968328228,
+        "masked_metric": 0.353516649124802,
+        "baseline_metric": null,
+        "anonymization_delta": -0.3532953762279692,
+        "survives_after_masking": null,
+        "interpretation": "distraction_dominant (masked > raw)"
+      }
+    },
+    "total_specs_logged": 65
+  },
+  "gate_evaluation": {
+    "proceed_to_next_stage": true,
+    "stop_reasons": [],
+    "gates": {}
+  }
+}

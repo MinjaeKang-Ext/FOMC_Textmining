@@ -1,0 +1,69 @@
+{
+  "stage": 4,
+  "strategy_a": {
+    "status": "ok",
+    "strategy": "A_announcement_beta_premium",
+    "n_events": 95,
+    "mean_residual_beta": 8.274083172995904e-16,
+    "net_mean_ret": -0.004760037482105439,
+    "net_sharpe_ann": -1.5169404623017022,
+    "dsr_z": -6.273277812345201,
+    "unc_sized_sharpe_ann": -1.2497601459328374,
+    "bootstrap": {
+      "boot_mean_ci_low": -0.006612731935417815,
+      "boot_mean_ci_high": -0.003035762688403826,
+      "boot_sharpe_ci_low": -2.30397432881508,
+      "boot_sharpe_ci_high": -1.0589587918655694,
+      "boot_p_value_gt0": 1.0
+    },
+    "fama_macbeth": {
+      "n_events": 93,
+      "n_clusters": 91,
+      "signal_col": "beta_spread",
+      "target_col": "ret_0",
+      "controls": [
+        "beta_uncond",
+        "mom_12_1",
+        "size_log_dvol"
+      ],
+      "mean_coef": 0.05490973634662989,
+      "se_cluster": 8.6356076433613,
+      "t_stat": 0.0063585260718557815,
+      "p_value": 0.994926664404375
+    }
+  },
+  "strategy_d": {
+    "status": "ok",
+    "strategy": "D_minutes_residual_disagreement",
+    "benchmark": "NDX",
+    "target_col": "parkinson_5",
+    "controlled_for_attn_red": false,
+    "regression": {
+      "n_obs": 93,
+      "r2_base": 0.26991411072527827,
+      "r2_full": 0.27129350775989824,
+      "delta_r2": 0.001379397034619978,
+      "adj_r2_base": 0.26189118886511653,
+      "adj_r2_full": 0.2551000301545626,
+      "f_stat": 0.17036452184495188,
+      "p_value_approx": 0.67978804861032,
+      "add_coefs": {
+        "minutes_resid_disagree": -0.0020395446189984782
+      }
+    }
+  },
+  "strategy_b": {
+    "status": "awaiting_option_data",
+    "strategy": "B_volatility_spread",
+    "note": "옵션 데이터(CBOE DataShop/ORATS)는 3단계 통과 후 연동 예정; 텍스트 OOS 변동성 예측 성능만 산출됨.",
+    "features_used": [
+      "pre_parkinson_5d",
+      "agent_disp",
+      "unc_mkt"
+    ],
+    "n_oos_events": 86,
+    "oos_vol_r2": 0.5595025980398042,
+    "oos_vol_corr": 0.7698459205555611
+  },
+  "total_specs_logged": 3
+}

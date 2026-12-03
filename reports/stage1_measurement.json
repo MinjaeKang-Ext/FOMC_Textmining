@@ -1,0 +1,70 @@
+{
+  "stage": 1,
+  "model_version": "ollama_qwen2.5-7b-instruct_845dbda0",
+  "variant": "masked",
+  "predictors_tested": [
+    "agent_disp",
+    "unc_mkt"
+  ],
+  "target_parkinson_5": {
+    "n_obs": 107,
+    "r2_base": 0.648484827544284,
+    "r2_full": 0.6530217060990827,
+    "delta_r2": 0.004536878554798673,
+    "adj_r2_base": 0.6417249203816742,
+    "adj_r2_full": 0.6394147141813997,
+    "f_stat": 0.6668451899207297,
+    "p_value_approx": 0.5182218755055201,
+    "add_coefs": {
+      "agent_disp": -0.0018654280180163095,
+      "unc_mkt": 0.002191329824388825
+    }
+  },
+  "target_parkinson_0": {
+    "n_obs": 107,
+    "r2_base": 0.6996124423129194,
+    "r2_full": 0.7178602554099478,
+    "delta_r2": 0.018247813097028387,
+    "adj_r2_base": 0.6938357585112448,
+    "adj_r2_full": 0.706795951700534,
+    "f_stat": 3.2985018445404113,
+    "p_value_approx": 0.03600348852311197,
+    "add_coefs": {
+      "agent_disp": 0.009156740949461162,
+      "unc_mkt": 0.005599095956625585
+    }
+  },
+  "three_layer_decision_days": {
+    "decision_days_no_reddit": {
+      "n_obs": 107,
+      "r2_base": 0.648484827544284,
+      "r2_full": 0.6530217060990827,
+      "delta_r2": 0.004536878554798673,
+      "adj_r2_base": 0.6417249203816742,
+      "adj_r2_full": 0.6394147141813997,
+      "f_stat": 0.6668451899207297,
+      "p_value_approx": 0.5182218755055201,
+      "add_coefs": {
+        "agent_disp": -0.0018654280180163095,
+        "unc_mkt": 0.002191329824388825
+      }
+    },
+    "decision_days_with_reddit_upper_bound": {
+      "n_obs": 107,
+      "r2_base": 0.648484827544284,
+      "r2_full": 0.679360944222257,
+      "delta_r2": 0.030876116677972965,
+      "adj_r2_base": 0.6417249203816742,
+      "adj_r2_full": 0.6566894958339318,
+      "f_stat": 1.9066520413147332,
+      "p_value_approx": 0.08862556186151416,
+      "add_coefs": {
+        "agent_disp": 0.002877500413074801,
+        "unc_mkt": 0.0030459249234820124,
+        "attn_red": -0.058798217902144435,
+        "disp_red": -0.001920718626656279,
+        "gap_red_mkt_in_dev": 0.0008026973337298766
+      }
+    }
+  }
+}
